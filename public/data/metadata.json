@@ -20,11 +20,11 @@
     }
   },
   "firstDate": "2010-06-01",
-  "lastDate": "2026-12-07",
-  "count": 4011,
-  "version": 39,
-  "lastUpdated": "2026-12-07T21:39:53.050Z",
+  "lastDate": "2026-12-08",
+  "count": 4012,
+  "version": 40,
+  "lastUpdated": "2026-12-08T20:11:14.086Z",
   "ratioDefinition": "相对比值 = 创业板指数收盘点位 ÷ 中证红利指数收盘点位（存储 6 位小数）",
   "scriptVersion": "1.0.0",
-  "lastUpdateSource": "tencent"
+  "lastUpdateSource": "eastmoney"
 }
