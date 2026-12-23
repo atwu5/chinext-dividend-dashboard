@@ -3,6 +3,7 @@ import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { INDEX_META, REF_HIGH, REF_LOW } from '../../shared/indices'
 import type { DailyRecord } from '../../shared/types'
+import type { RealtimeQuotes } from '../services/realtime/quotes'
 import { useCountUp } from '../hooks/useCountUp'
 import {
   fmtPct,
@@ -39,16 +40,33 @@ function CardShell({ label, sub, children }: { label: string; sub?: string; chil
   )
 }
 
-/** 卡片一：当前相对比值 + 状态 + 距两条参考线的差值（带方向符号的绝对差值） */
-function RatioCard({ ratio }: { ratio: number }) {
+/** 卡片一：实时比值估算 + 昨日比值（独立一行）+ 状态 + 距两条参考线的差值 */
+function RatioCard({
+  ratio,
+  yesterdayRatio,
+  yesterdayDate,
+  live,
+}: {
+  ratio: number
+  yesterdayRatio: number
+  yesterdayDate: string
+  /** 是否来自盘中实时快照（false 时显示的是最近收盘比值） */
+  live: boolean
+}) {
   const reduce = useReducedMotion()
   const animated = useCountUp(ratio, !reduce)
   const shown = reduce ? ratio : animated
   return (
     <>
       <div className="text-2xl font-bold tabular-nums text-gold md:text-3xl">{fmtRatio(shown)}</div>
+      <div className="mt-1 text-[11px] tabular-nums text-muted">
+        昨日比值 {fmtRatio(yesterdayRatio)}（{yesterdayDate}）
+      </div>
       <div className="mt-1.5">
         <StatusIndicator ratio={ratio} size="sm" />
+        {!live && (
+          <span className="ml-1.5 text-[10px] text-muted/80">暂无实时，显示收盘值</span>
+        )}
       </div>
       <div className="mt-2 space-y-1 text-[11px] tabular-nums text-muted">
         <div className="flex items-center justify-between">
@@ -70,8 +88,8 @@ function RatioCard({ ratio }: { ratio: number }) {
   )
 }
 
-/** 卡片二 / 三：指数最新收盘 + 当日涨跌幅 + 最新有效交易日（A股惯例涨红跌绿） */
-function IndexCard({ close, pct, date }: { close: number; pct: number | null; date: string }) {
+/** 卡片二 / 三：指数实时价（盘中）或最新收盘 + 当日涨跌幅 + 行情时间（A股惯例涨红跌绿） */
+function IndexCard({ close, pct, note }: { close: number; pct: number | null; note: string }) {
   return (
     <>
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -91,7 +109,7 @@ function IndexCard({ close, pct, date }: { close: number; pct: number | null; da
           </span>
         )}
       </div>
-      <div className="mt-1.5 text-[11px] tabular-nums text-muted">{date} 收盘</div>
+      <div className="mt-1.5 text-[11px] tabular-nums text-muted">{note}</div>
     </>
   )
 }
@@ -139,10 +157,27 @@ function IntervalCard({ ratio }: { ratio: number }) {
   )
 }
 
-export default function MetricCards({ records }: { records: DailyRecord[] }) {
+export default function MetricCards({
+  records,
+  realtime,
+}: {
+  records: DailyRecord[]
+  realtime: RealtimeQuotes | null
+}) {
   const last = records[records.length - 1]
-  const chinextPct = latestPct(records, 'chinextClose')
-  const dividendPct = latestPct(records, 'dividendClose')
+  // 有实时快照 → 全部卡片走盘中口径；快照缺失（接口失败/首次未拉到）→ 回退到最近收盘记录
+  const live = realtime !== null
+  const displayRatio = live ? realtime.ratio : last.ratio
+
+  const chinextQuote = live ? realtime.chinext : null
+  const dividendQuote = live ? realtime.dividend : null
+  const chinextPct = chinextQuote
+    ? (chinextQuote.price / chinextQuote.prevClose - 1) * 100
+    : latestPct(records, 'chinextClose')
+  const dividendPct = dividendQuote
+    ? (dividendQuote.price / dividendQuote.prevClose - 1) * 100
+    : latestPct(records, 'dividendClose')
+
   return (
     <motion.div
       initial="hidden"
@@ -150,17 +185,30 @@ export default function MetricCards({ records }: { records: DailyRecord[] }) {
       variants={container}
       className="grid grid-cols-2 gap-3 lg:grid-cols-4"
     >
-      <CardShell label="当前相对比值" sub="创业板 ÷ 中证红利">
-        <RatioCard ratio={last.ratio} />
+      <CardShell label="实时比值估算" sub={live ? `盘中 ${realtime.chinext.time}` : '创业板 ÷ 中证红利 · 收盘值'}>
+        <RatioCard
+          ratio={displayRatio}
+          yesterdayRatio={last.ratio}
+          yesterdayDate={last.date}
+          live={live}
+        />
       </CardShell>
       <CardShell label={INDEX_META.chinext.displayName} sub={INDEX_META.chinext.fullCode}>
-        <IndexCard close={last.chinextClose} pct={chinextPct} date={last.date} />
+        <IndexCard
+          close={chinextQuote ? chinextQuote.price : last.chinextClose}
+          pct={chinextPct}
+          note={chinextQuote ? `${chinextQuote.time} 实时` : `${last.date} 收盘`}
+        />
       </CardShell>
       <CardShell label={INDEX_META.dividend.displayName} sub={INDEX_META.dividend.fullCode}>
-        <IndexCard close={last.dividendClose} pct={dividendPct} date={last.date} />
+        <IndexCard
+          close={dividendQuote ? dividendQuote.price : last.dividendClose}
+          pct={dividendPct}
+          note={dividendQuote ? `${dividendQuote.time} 实时` : `${last.date} 收盘`}
+        />
       </CardShell>
       <CardShell label="历史参考区间" sub="0.300 – 0.700">
-        <IntervalCard ratio={last.ratio} />
+        <IntervalCard ratio={displayRatio} />
       </CardShell>
     </motion.div>
   )
