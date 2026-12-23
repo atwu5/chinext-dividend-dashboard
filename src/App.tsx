@@ -14,6 +14,7 @@ import type { Granularity, RangeKey } from './components/TimeRangeSelector'
 import Toast, { type ToastData } from './components/Toast'
 import { useMarketData } from './hooks/useMarketData'
 import { useMediaQuery } from './hooks/useMediaQuery'
+import { useRealtimeQuotes } from './hooks/useRealtimeQuotes'
 import { fmtRatio } from './utils/calculations'
 import { enterFullscreen, exitFullscreen, getFullscreenElement, isFullscreenSupported } from './utils/fullscreen'
 
@@ -24,6 +25,8 @@ const itemVariants: Variants = {
 
 export default function App() {
   const { status, data, error, refreshing, reload } = useMarketData()
+  // 盘中实时行情（腾讯快照自动轮询；失败回退最近收盘记录）
+  const realtimeQuotes = useRealtimeQuotes()
   const isTouch = useMediaQuery('(pointer: coarse)')
   const isPortrait = useMediaQuery('(orientation: portrait)')
   const reduced = useReducedMotion() ?? false
@@ -178,7 +181,7 @@ export default function App() {
               variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}
             >
               <motion.div variants={itemVariants}>
-                <MetricCards records={records} />
+                <MetricCards records={records} realtime={realtimeQuotes} />
               </motion.div>
 
               <motion.div variants={itemVariants}>
