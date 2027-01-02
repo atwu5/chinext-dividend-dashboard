@@ -4495,9 +4495,9 @@
   },
   {
     "date": "2013-07-09",
-    "chinextClose": 1050.72,
+    "chinextClose": 1050.71,
     "dividendClose": 2137.57,
-    "ratio": 0.491549
+    "ratio": 0.491544
   },
   {
     "date": "2013-07-10",
@@ -4711,9 +4711,9 @@
   },
   {
     "date": "2013-08-28",
-    "chinextClose": 1228,
+    "chinextClose": 1227.99,
     "dividendClose": 2276.86,
-    "ratio": 0.539339
+    "ratio": 0.539335
   },
   {
     "date": "2013-08-29",
@@ -5107,9 +5107,9 @@
   },
   {
     "date": "2013-12-09",
-    "chinextClose": 1241.72,
+    "chinextClose": 1241.71,
     "dividendClose": 2403.98,
-    "ratio": 0.516527
+    "ratio": 0.516523
   },
   {
     "date": "2013-12-10",
@@ -6007,9 +6007,9 @@
   },
   {
     "date": "2014-07-21",
-    "chinextClose": 1306.97,
+    "chinextClose": 1306.96,
     "dividendClose": 2265.66,
-    "ratio": 0.576861
+    "ratio": 0.576856
   },
   {
     "date": "2014-07-22",
@@ -7027,9 +7027,9 @@
   },
   {
     "date": "2015-04-02",
-    "chinextClose": 2475.33,
+    "chinextClose": 2475.32,
     "dividendClose": 4326.28,
-    "ratio": 0.572161
+    "ratio": 0.572159
   },
   {
     "date": "2015-04-03",
@@ -8629,9 +8629,9 @@
   },
   {
     "date": "2016-05-05",
-    "chinextClose": 2224.1,
+    "chinextClose": 2224.09,
     "dividendClose": 3807.25,
-    "ratio": 0.584175
+    "ratio": 0.584172
   },
   {
     "date": "2016-05-06",
@@ -8833,9 +8833,9 @@
   },
   {
     "date": "2016-06-24",
-    "chinextClose": 2127.37,
+    "chinextClose": 2127.36,
     "dividendClose": 3622.3,
-    "ratio": 0.587298
+    "ratio": 0.587295
   },
   {
     "date": "2016-06-27",
@@ -9013,9 +9013,9 @@
   },
   {
     "date": "2016-08-05",
-    "chinextClose": 2109.06,
+    "chinextClose": 2109.05,
     "dividendClose": 3840.74,
-    "ratio": 0.549129
+    "ratio": 0.549126
   },
   {
     "date": "2016-08-08",
@@ -9463,9 +9463,9 @@
   },
   {
     "date": "2016-11-29",
-    "chinextClose": 2160.35,
+    "chinextClose": 2160.34,
     "dividendClose": 4297.09,
-    "ratio": 0.502747
+    "ratio": 0.502745
   },
   {
     "date": "2016-11-30",
@@ -14137,9 +14137,9 @@
   },
   {
     "date": "2020-02-13",
-    "chinextClose": 2064.6,
+    "chinextClose": 2064.59,
     "dividendClose": 4205.11,
-    "ratio": 0.490974
+    "ratio": 0.490972
   },
   {
     "date": "2020-02-14",
@@ -14485,9 +14485,9 @@
   },
   {
     "date": "2020-05-11",
-    "chinextClose": 2102.83,
+    "chinextClose": 2102.82,
     "dividendClose": 4134.94,
-    "ratio": 0.508552
+    "ratio": 0.508549
   },
   {
     "date": "2020-05-12",
@@ -14929,9 +14929,9 @@
   },
   {
     "date": "2020-08-25",
-    "chinextClose": 2701.6,
+    "chinextClose": 2701.61,
     "dividendClose": 4605.18,
-    "ratio": 0.586644
+    "ratio": 0.586646
   },
   {
     "date": "2020-08-26",
@@ -17335,9 +17335,9 @@
   },
   {
     "date": "2022-04-22",
-    "chinextClose": 2296.6,
+    "chinextClose": 2296.59,
     "dividendClose": 5128.4,
-    "ratio": 0.44782
+    "ratio": 0.447818
   },
   {
     "date": "2022-04-25",
@@ -17389,9 +17389,9 @@
   },
   {
     "date": "2022-05-10",
-    "chinextClose": 2276.35,
+    "chinextClose": 2276.34,
     "dividendClose": 4930.67,
-    "ratio": 0.461672
+    "ratio": 0.46167
   },
   {
     "date": "2022-05-11",
